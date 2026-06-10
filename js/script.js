@@ -48,3 +48,63 @@ console.log('-----outside block-----');
 console.log('var:' , age); 
 //console.log('let:' , grade); 
 //console.log('const:' , subject);
+
+/**functions */
+//no types(loosely typed)
+
+//single responsibility
+//1.  definited function
+
+/**
+ * a functionthat documents the area of a rectangle
+ * @param number width
+ * @param number height
+ * @returns number
+ */
+function calculateArea(width, height){
+    let area=0
+    // someone has provided the width and height
+    if (width== null && height== null){
+        console.error('you must provide a width and height !');
+        // return;
+    } else if (width== null){
+        console.error('you must provide a width !');
+        //return;
+    }else if (height== null){
+        console.error('you must provide a height !');
+        //return;
+    }else{
+       area=width*height;
+    }
+       return area;
+    
+
+    area=width*height;
+    return area;
+    //printing out  and returning are Not the same 
+    //console.log('function calculateArea' );
+
+}
+//2. function expression
+const calculateAreaOfCircle=function(radius){
+    return Math.PI*radius*radius;
+}
+console.log('the circle with radius 7.6 has area of:' , 
+calculateAreaOfCircle(7.6));
+
+//3. arrow functions
+const calculateAreaOfTriangle=(base, height)=>{
+    return 0.5 * base * height;
+}
+console.log('the triangle  has area of:' ,
+calculateAreaOfTriangle(7, 15));
+
+//call it
+let area1=calculateArea();
+console.log('this  area is:' , area1);
+
+let area2=calculateArea(8);
+console.log('this  area is:' , area2);
+
+let area3=calculateArea(8, 3);
+console.log('this  area is:' , area3);
