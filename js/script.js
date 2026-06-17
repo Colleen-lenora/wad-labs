@@ -108,3 +108,153 @@ console.log('this  area is:' , area2);
 
 let area3=calculateArea(8, 3);
 console.log('this  area is:' , area3);
+
+//JavaScript Arrays
+//1. Array definition
+//ordered
+//zero-indexed
+//10 - index 0, 25 - index 1, ...
+const scores = [10, 25, 7, 42, 18];
+//10
+scores[0];
+console.log(scores[0]);//10
+console.log(scores[3]);//42
+console.log(scores[4]);//18
+console.log(scores[1]);//25
+console.log(scores[2]);//7
+
+let governors  = [
+    "Johnson Sakaja",
+    "Cecily Mbarire",
+    "Ann Waiguru",
+    "Anyang' Nyongo"
+]; 
+
+console.log(governors[0]);//JS
+console.log(governors[3]);//AN
+//n-d arrays
+// (2d)
+let senators = [
+    [1, "Mohammed Faki", "ODM"],
+    [2, "Issa Juma", "ODM"],
+    [3, "Steward Madzayo", "ODM"]
+];
+//print out Mohammed Faki
+console.log(senators[0][1]);//Mohammed Faki
+console.log(senators[0][2]);//ODM
+//print out Issa Juma
+console.log(senators[1][1]);//Issa Juma
+console.log(senators[1][2]);//ODM
+//print out Stweard Madzayo
+console.log(senators[2][1]);//Steward Madzayo
+console.log(senators[2][2]);//ODM
+
+//3D
+let sample_3d = [
+    ["one",
+        ["two"]
+    ],
+    ["three",
+        ["four"]
+    ],
+];
+
+//size or length of an array
+//Kenya has b governors
+console.log('Kenya has ', governors.length, 
+    ' governors');
+//Kenya has c senators
+console.log('Kenya has ', senators.length, 
+    ' senators');
+
+// map
+let double_scores = scores.map(score => score * 2);
+console.log(double_scores);
+// filter (get scores above 30)
+let scores_above_30 = scores.filter(score => score > 30);
+console.log(scores_above_30);
+
+//loop
+governors.forEach(function(governor){
+    console.log(governor);
+});
+
+senators.forEach(function(senator_array){
+    console.log(senator_array[1]); //names
+
+});
+
+//@TODO : Objects
+let studentObject={
+    name:"Colleen",
+    "admision number": 1,
+    course:"BBIT",
+    Gender:"female",
+     fees_paid:true,
+     unit:"web development",
+     attendance: 20,
+     updateAttendance:function(){
+        this.attendance =this.attendance+1;
+        //this attendance+=1
+     },
+     clubs:[
+        'snug','drama','mental health'
+
+     ]
+}
+// access
+console.log(studentObject.name);//dot notation
+
+console.log(studentObject["admision number"]);//bracket notation
+console.log(studentObject["unit"]);
+
+console.log(studentObject);
+studentObject.updateAttendance();//this adds one to the attendance
+studentObject.updateAttendance();//this adds one to the attendance
+studentObject.updateAttendance();//this adds one to the attendance
+studentObject.updateAttendance();//this adds one to the attendance
+console.log(studentObject.attendance);//21
+
+//loop
+
+//keys of an object
+let studentObjectKeys=Object.keys(studentObject);
+
+//values of an object
+let studentObjectValues=Object.values(studentObject);
+
+//keys and values of an object
+let studentObjectKV=Object.entries(studentObject);
+
+console.log(studentObjectKeys);//an array of keys
+console.log(studentObjectValues);//an array of values
+console.log(studentObjectKV);//an array of arrays of key and value
+
+studentObjectKeys.forEach(function(key){
+    console.log(key);//name
+    //console.log(key);//admision number 2nd run
+    //console.log(key);//course 3rd run
+});
+
+//DOM
+ console.log(document);//document object
+ console.log(typeof (document));//type of document
+
+ //accessing elements from our page
+ //vintage methods
+ let heading= document.getElementById('mainHeading');
+ let form_row =document.getElementsByClassName('form-row');
+ //modern
+ let interactive_lab_section=document.querySelector("#interactive-lab");
+ let form_row_v2= document.querySelector(".form-row");
+ let interactive_lab_paragraph= document.querySelector("#interactive-lab p");
+
+ //querySelectorAll-return all matching
+ let sections=document.querySelectorAll("section");
+
+ console.log('===DOM Access things from my page===');
+    console.log(heading);
+    console.log(form_row);
+    console.log(interactive_lab_paragraph);
+     console.log(interactive_lab_paragraph.textContent);
+    console.log(sections);
