@@ -258,3 +258,81 @@ studentObjectKeys.forEach(function(key){
     console.log(interactive_lab_paragraph);
      console.log(interactive_lab_paragraph.textContent);
     console.log(sections);
+
+    console.log('===DOM Access things from my page===');
+interactive_lab_paragraph.textContent="Text changed!";
+
+let previewImage= document.querySelector("img");
+previewImage.setAttribute("title","New Image Title");
+console.log(previewImage);
+
+//we can change the css
+interactive_lab_paragraph.style.color="green";
+
+console.log("===Handling event on your page===");
+
+//case 1-click
+
+//1a)get the element fron our page via the dom(d)ocument 
+let changeTextBtn=document.querySelector("#changeTextBtn");
+
+//1b) attach an event listener to the element a.k.a handle the event
+changeTextBtn.addEventListener("click",function(event){
+    //1c)do something
+    console.log("Someone clicked me!");
+    let demoText=document.querySelector("#demoText");
+    demoText.textContent="i have been changed coz you clicked";
+});
+
+//case2-highlighting sections on click
+let highlightSectionsBtn=
+document.querySelector("#highlightSectionsBtn");
+let allSections=
+document.querySelectorAll("section");
+    
+highlightSectionsBtn.addEventListener("click", event=>{
+  //function body a.k.a what happeneds when the button is clicked
+  //console.log("highlight sections button clicked");
+  //console.log(allSections);
+
+  allSections.forEach(section=>{
+    section.classList.toggle("section-highlight");
+  });
+});
+
+//case3-greetings
+let nameInput=document.querySelector("#nameInput");//textbox
+let nameOutput=document.querySelector("#nameOutput");//paragraph
+//when someone enters a name(input)
+nameInput.addEventListener("input", event=>{
+    //console.log("typing....");
+    nameOutput.textContent="Hello " + nameInput.value + "!";
+});
+
+//case4-character counter
+let commentInput=document.querySelector("#commentInput");//text area
+let charCount=document.querySelector("#charCount");//paragraph
+
+commentInput.addEventListener("input", event=>{
+    let totalChars=commentInput.value.length;//number of characters typed into the text area
+    charCount.textContent="Characters: "+ totalChars;
+    
+    //@TODO: MODIFY THIS TO COUNT THE NUMBER OF WORDS INSTEAD OF CHARACTERS
+});
+
+//case5- keyboard event
+let keyOutput=document.querySelector("#keyOutput");//paragraph
+
+document.addEventListener("keydown", event=>{
+    keyOutput.textContent="Key pressed: " + event.key;
+});
+
+//case6 - adding items to a list
+let wishlistInput=document.querySelector("#wishlistInput");//textbox
+let addWishlistButton=document.querySelector("#addWishlistForm button");// add button
+let wishlistItems=document.querySelector("#wishlistItems");//ul( unordered list)
+
+addWishlistButton.addEventListener("click", event=>{
+    event.preventDefault();// stop form from beeing submitted
+    console.log("you typed" +wishlistInput.value);
+});
